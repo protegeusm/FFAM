@@ -1,0 +1,274 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000000; /* Charcoal */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Navigation Bar */
+.navbar {
+    background-color: #fff6d2; /* Light cream/yellow */
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 50px;
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: #1c2120;
+}
+
+.logo img {
+    height: 50px;
+    width: auto;
+    margin: 0 auto -10px auto;
+}
+
+/* Hero Section */
+.hero {
+    height: calc(100vh - 70px); /* Full height minus navbar */
+    display: flex;
+    justify-content: center; /* Centers horizontally */
+    align-items: center;     /* Centers vertically */
+    padding: 20px;
+}
+
+.hero-container {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.hero-img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 20px auto -5px auto;
+    filter: drop-shadow(0 0 5px beige) drop-shadow(0 0 10px beige);
+}
+
+.hero-text {
+    color: #fff6d2;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    text-align: justify;
+    margin: 0 auto 40px auto;
+    max-width: 800px;
+}
+
+.entry-button {
+    display: inline-block;
+    padding: 18px 50px;
+    background-color: #fff6d2;
+    color: #1c2120;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 15px rgba(255, 246, 210, 0.3);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.entry-button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background-color: #1c2120;
+    transition: width 0.6s ease, height 0.6s ease, top 0.6s ease, left 0.6s ease;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+}
+
+.entry-button:hover::before {
+    width: 400px;
+    height: 400px;
+}
+
+.entry-button:hover {
+    color: #fff6d2;
+    box-shadow: 0 6px 25px rgba(255, 246, 210, 0.5);
+    transform: translateY(-3px);
+}
+
+/* Meet Our Judges Section */
+.meet-our-judges {
+    padding: 80px 20px;
+    text-align: center;
+    background-color: #000000;
+}
+
+.judges-title {
+    max-width: 400px;
+    height: auto;
+    display: block;
+    margin: 0 auto 60px auto;
+}
+
+.judges-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.judge-img {
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Tablet Responsive (iPad) */
+@media screen and (max-width: 1024px) {
+    .navbar {
+        padding: 0 30px;
+    }
+
+    .hero-container {
+        max-width: 700px;
+    }
+
+    .hero-text {
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+
+    .entry-button {
+        padding: 16px 40px;
+        font-size: 1.1rem;
+    }
+
+    .judges-title {
+        max-width: 350px;
+    }
+
+    .judges-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+        max-width: 800px;
+    }
+
+    .judge-img {
+        max-width: 380px;
+    }
+}
+
+/* Mobile Responsive */
+@media screen and (max-width: 768px) {
+    .navbar {
+        padding: 0 20px;
+        height: 60px;
+    }
+
+    .logo img {
+        height: 40px;
+    }
+
+    .hero {
+        height: auto;
+        min-height: calc(100vh - 60px);
+        padding: 0 15px 30px 15px;
+    }
+
+    .hero-container {
+        max-width: 100%;
+    }
+
+    .hero-img {
+        margin: -200px auto 30px auto;
+    }
+
+    .hero-text {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        text-align: center;
+        padding: 0 10px;
+    }
+
+    .entry-button {
+        padding: 14px 35px;
+        font-size: 1rem;
+    }
+
+    .meet-our-judges {
+        padding: 0 15px 60px 15px;
+        margin-top: -200px;
+    }
+
+    .judges-title {
+        max-width: 280px;
+        margin: 0 auto 40px auto;
+    }
+
+    .judges-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        max-width: 400px;
+    }
+
+    .judge-img {
+        max-width: 350px;
+    }
+}
+
+/* Small Mobile */
+@media screen and (max-width: 480px) {
+    .navbar {
+        padding: 0 15px;
+    }
+
+    .logo img {
+        height: 35px;
+    }
+
+    .hero {
+        padding: 20px 10px;
+    }
+
+    .hero-text {
+        margin: 0 auto 30px auto;
+        justify-content: center;
+    }
+
+    .hero-text {
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+
+    .entry-button {
+        padding: 12px 30px;
+        font-size: 0.95rem;
+    }
+
+    .judges-title {
+        max-width: 240px;
+        margin: 0 auto 30px auto;
+    }
+
+    .judges-grid {
+        gap: 25px;
+        max-width: 300px;
+    }
+
+    .judge-img {
+        max-width: 280px;
+    }
+}
